@@ -1,3 +1,5 @@
+import {MappingWorkspace} from './admin/Provider';
+import {Workflow, Layers3} from 'lucide-react';
 import OrderAlerts from './OrderAlerts';
 import {Theme44} from './Theme44';
 import { useEffect, useState, type ReactNode, type Dispatch, type SetStateAction, type FormEvent } from 'react';
@@ -14,15 +16,16 @@ import {
 import { apiPaths } from './api/config';
 import { catalogApi } from './api/catalogApi';
 import CatalogWorkspace from './catalog/CatalogWorkspace';
-import { AdminDashboardLive, AdminOrdersLive, AdminFinanceLive, AdminReportsLive, AdminCustomersLive, AdminAuditLive } from './admin/LiveOperations';
+import {AdminDashboardLive} from './admin/Dashboard';
+import { AdminOrdersLive, AdminFinanceLive, AdminReportsLive, AdminCustomersLive, AdminAuditLive } from './admin/LiveOperations';
 import { apiRequest, setAccessToken, endAdminSession, unwrap } from './api/http';
 import type { Category, Customer, Order, Platform, Service } from './data/types';
-type PageKey = 'dashboard' | 'platforms' | 'categories' | 'services' | 'pricing' | 'inputs' | 'orders' | 'customers' | 'wallet' | 'policy' | 'reports' | 'audit' | 'settings';
+type PageKey = 'mapping' | 'dashboard' | 'platforms' | 'categories' | 'services' | 'pricing' | 'inputs' | 'orders' | 'customers' | 'wallet' | 'policy' | 'reports' | 'audit' | 'settings';
 
 // A real admin URL must select the matching workspace page after refresh or MFA login.
 // Previously /admin/orders always mounted Overview because page state started at 'dashboard'.
 const ADMIN_ROUTES: Record<PageKey, string> = {
-  dashboard: '/admin', orders: '/admin/orders', wallet: '/admin/wallet', customers: '/admin/customers',
+  mapping: '/admin/service-mapping', dashboard: '/admin', orders: '/admin/orders', wallet: '/admin/wallet', customers: '/admin/customers',
   platforms: '/admin/platforms', categories: '/admin/categories', services: '/admin/services',
   pricing: '/admin/pricing', inputs: '/admin/inputs', policy: '/admin/policy',
   reports: '/admin/reports', audit: '/admin/audit', settings: '/admin/settings',
@@ -37,7 +40,8 @@ type AdminLoginChallenge = { challengeToken: string; expiresInSeconds: number; m
 
 
 const pageMeta: Record<PageKey, { title: string; description: string }> = {
-  dashboard: { title: 'Dashboard', description: 'Track orders and verified wallet credits.' },
+  mapping: { title: 'Service mapping', description: 'Connect a local service to its provider. Changes apply to future orders.' },
+  dashboard: { title: 'Dashboard', description: 'Orders, service mapping and wallet activity' },
   platforms: { title: 'Platforms', description: 'Manage the social channels supported by your service catalog.' },
   categories: { title: 'Categories', description: 'Organise your catalog into clear, customer-friendly service groups.' },
   services: { title: 'Services', description: 'Create, review and publish compliant social media services.' },
@@ -164,10 +168,11 @@ function App() {
     setAccessToken(null); setAuthenticated(false); setProfileOpen(false); setPlatforms([]); setCategories([]); setServices([]); setSearch(''); setNotice(null);
   }
 
-  const navigate = (next: PageKey) => {
+  const navigate = (next: PageKey, query = '') => {
     setPage(next); setSidebarOpen(false); setSearch('');
-    const target = ADMIN_ROUTES[next];
-    if (window.location.pathname !== target) window.history.pushState({}, '', target);
+    const target = ADMIN_ROUTES[next] + query;
+    if (window.location.pathname + window.location.search !== target) window.history.pushState({}, '', target);
+    window.scrollTo(0,0);
   };
   // Support browser back/forward and direct /admin/orders bookmarks.
   useEffect(() => {
@@ -180,19 +185,19 @@ function App() {
   if (!authenticated) return <LoginScreen initialMessage={loginMessage} onPasswordLogin={beginAdminLogin} onMfaVerify={verifyAdminMfa} />;
 
   return (
-    <div className="app-shell">
+    <div className="app-shell nh-console">
       {sidebarOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} />}
       <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
         <div className="brand-lockup">
-          <div className="brand-mark"><Sparkles size={21} strokeWidth={2.2} /></div>
-          <div><div className="brand-name">social<span>suite</span></div><div className="brand-sub">ADMIN CONSOLE</div></div>
+          <div className="brand-mark"><Layers3 size={23} strokeWidth={2.2} /></div>
+          <div><div className="brand-name">nahealth<span>.in</span></div><div className="brand-sub">ADMIN CONSOLE</div></div>
           <button className="sidebar-close icon-button" onClick={() => setSidebarOpen(false)} aria-label="Close menu"><X size={18} /></button>
         </div>
-        <div className="workspace-switch"><div className="workspace-avatar">S</div><div className="workspace-copy"><strong>SMM Platform</strong><span>Workspace · India</span></div><ChevronDown size={15} /></div>
         <nav className="main-nav">
           <div className="nav-label">WORKSPACE</div>
-          <NavItem active={page === 'dashboard'} icon={<LayoutDashboard size={18} />} label="Overview" onClick={() => navigate('dashboard')} />
-          <NavItem active={page === 'orders'} icon={<ClipboardList size={18} />} label="Order Management" onClick={() => navigate('orders')} count={orders.filter(o => o.status === 'PENDING').length || undefined} />
+          <NavItem active={page === 'dashboard'} icon={<LayoutDashboard size={18} />} label="Dashboard" onClick={() => navigate('dashboard')} />
+          <NavItem active={page === 'orders'} icon={<ClipboardList size={18} />} label="Orders" onClick={() => navigate('orders')} count={orders.filter(o => o.status === 'PENDING').length || undefined} />
+          <NavItem active={page === 'mapping'} icon={<Workflow size={18}/>} label="Service mapping" onClick={()=>navigate('mapping')}/>
           <NavItem active={page === 'wallet'} icon={<Wallet size={18} />} label="Wallet & payments" onClick={() => navigate('wallet')} />
           <div className="nav-label nav-label-spaced">CATALOG</div>
           <NavItem active={page === 'platforms'} icon={<Globe size={18} />} label="Platforms" onClick={() => navigate('platforms')} />
@@ -208,9 +213,7 @@ function App() {
           <NavItem active={page === 'audit'} icon={<History size={18} />} label="Audit log" onClick={() => navigate('audit')} />
         </nav>
         <div className="sidebar-bottom">
-          <div className="help-card"><div className="help-icon"><LifeBuoy size={17} /></div><strong>Need a hand?</strong><p>Explore the admin guide to get more from your workspace.</p><button disabled title="Help centre has not been published">Help centre coming soon <ArrowRight size={14} /></button></div>
           <NavItem active={page === 'settings'} icon={<Settings size={18} />} label="Settings & security" onClick={() => navigate('settings')} />
-          <div className="sidebar-footer"><span className="online-dot" /> All systems operational <span className="version">v1.0.0</span></div>
         </div>
       </aside>
 
@@ -218,7 +221,6 @@ function App() {
         <header className="topbar">
           <div className="topbar-left"><button className="mobile-menu icon-button" onClick={() => setSidebarOpen(true)} aria-label="Open navigation"><Menu size={20} /></button><div className="breadcrumb"><span>Workspace</span><ChevronRight size={14} /><strong>{pageMeta[page].title}</strong></div></div>
           <div className="topbar-right"><Theme44/>
-            <button type="button" className={`admin-orders-shortcut ${page === 'orders' ? 'is-current' : ''}`} aria-current={page === 'orders' ? 'page' : undefined} onClick={() => navigate('orders')}><ClipboardList size={16} /><span>Order Management</span></button>
             <button className="search-trigger" onClick={() => { setSearch(''); setGlobalSearchOpen(true); }}><Search size={16} /><span>Search anything...</span><kbd>⌘ K</kbd></button>
             <OrderAlerts onChange={()=>setAdminRefreshTick(v=>v+1)} openOrder={number=>{setAlertOrder({number});navigate('orders')}}/>
             <div className="profile-wrap">
@@ -229,22 +231,22 @@ function App() {
         </header>
 
         <div className="page-wrap">
-          <div className="page-heading"><div><div className="eyebrow">SMM PLATFORM <span>/</span> ADMIN</div><h1>{pageMeta[page].title}</h1><p>{pageMeta[page].description}</p></div><div className="heading-actions"><button className="btn btn-secondary" onClick={() => {setAdminRefreshTick(t=>t+1);setCatalogRevision(t=>t+1);}}><RefreshCw size={15} /> Refresh</button></div></div>
+          <div className="page-heading"><div><h1>{pageMeta[page].title}</h1><p>{page==='dashboard'?new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})+' · IST':pageMeta[page].description}</p></div><div className="heading-actions"><button aria-label="Refresh" className="btn btn-secondary" onClick={() => {setAdminRefreshTick(t=>t+1);setCatalogRevision(t=>t+1);}}><RefreshCw size={15} /> Refresh</button></div></div>
           {notice && <div className={`notice notice-${notice.kind}`}><span>{notice.kind === 'success' ? <CheckCircle2 size={17} /> : notice.kind === 'error' ? <AlertTriangle size={17} /> : <CircleHelp size={17} />}</span>{notice.text}<button onClick={() => setNotice(null)}><X size={16} /></button></div>}
-          {page === 'dashboard' && <AdminDashboardLive refreshKey={adminRefreshTick} navigate={navigate} />}
+          {page === 'dashboard' && <AdminDashboardLive refreshKey={adminRefreshTick} navigate={navigate} onInputs={id=>navigate('inputs','?service='+id)} />}
+          {page === 'mapping' && <MappingWorkspace refreshKey={catalogRevision} onInputs={id=>navigate('inputs','?service='+id)} />}
           {page === 'platforms' && <CatalogWorkspace section="platforms" onNavigate={next => navigate(next)} onChanged={() => setCatalogRevision(n=>n+1)}/>}
           {page === 'categories' && <CatalogWorkspace section="categories" onNavigate={next => navigate(next)} onChanged={() => setCatalogRevision(n=>n+1)}/>}
           {page === 'services' && <CatalogWorkspace section="services" onNavigate={next => navigate(next)} onChanged={() => setCatalogRevision(n=>n+1)}/>}
           {page === 'pricing' && <CatalogWorkspace section="pricing" onNavigate={next => navigate(next)} onChanged={() => setCatalogRevision(n=>n+1)}/>}
-          {page === 'inputs' && <CatalogWorkspace section="inputs" onNavigate={next => navigate(next)} onChanged={() => setCatalogRevision(n=>n+1)}/>}
-          {page === 'orders' && <AdminOrdersLive refreshKey={adminRefreshTick} target={alertOrder} clear={()=>setAlertOrder(undefined)} />}
+          {page === 'inputs' && <CatalogWorkspace key={window.location.search} section="inputs" onNavigate={next => navigate(next)} onChanged={() => setCatalogRevision(n=>n+1)}/>}
+          {page === 'orders' && <AdminOrdersLive key={window.location.search} initialStatus={new URLSearchParams(window.location.search).get('status')??''} refreshKey={adminRefreshTick} target={alertOrder} clear={()=>setAlertOrder(undefined)} />}
           {page === 'customers' && <AdminCustomersLive refreshKey={adminRefreshTick} />}
           {page === 'wallet' && <AdminFinanceLive refreshKey={adminRefreshTick} />}
           {page === 'policy' && <CatalogWorkspace section="policy" onNavigate={next => navigate(next)} onChanged={() => setCatalogRevision(n=>n+1)}/>}
           {page === 'reports' && <AdminReportsLive refreshKey={adminRefreshTick} />}
           {page === 'audit' && <AdminAuditLive refreshKey={adminRefreshTick} />}
           {page === 'settings' && <SettingsPage />}
-          <footer className="page-footer"><span>© 2026 SMM Platform</span><span><span className="online-dot" /> Secure admin workspace</span><span>Built for compliant social growth</span></footer>
         </div>
         {globalSearchOpen && <GlobalSearchModal query={search} setQuery={setSearch} onClose={() => setGlobalSearchOpen(false)} onNavigate={(target) => { navigate(target); setGlobalSearchOpen(false); }} platforms={platforms} categories={categories} services={services} orders={orders} customers={customers} />}
       </main>
@@ -253,7 +255,7 @@ function App() {
 }
 
 function NavItem({ active, icon, label, onClick, count }: { active: boolean; icon: ReactNode; label: string; onClick: () => void; count?: number }) {
-  return <button className={`nav-item ${active ? 'nav-active' : ''}`} onClick={onClick}>{icon}<span>{label}</span>{count ? <em>{count}</em> : null}</button>;
+  return <button aria-current={active?'page':undefined} className={`nav-item ${active ? 'nav-active' : ''}`} onClick={onClick}>{icon}<span>{label}</span>{count ? <em>{count}</em> : null}</button>;
 }
 
 function LoginScreen({

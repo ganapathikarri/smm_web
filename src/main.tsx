@@ -12,3 +12,5 @@ import './polish.css';
 const isAdminPath = /^\/admin(?:\/|$)/.test(window.location.pathname);
 const Root = isAdminPath ? App : CustomerApp;
 ReactDOM.createRoot(document.getElementById('root')!).render(<Root />);
+
+import './admin/console.css';
