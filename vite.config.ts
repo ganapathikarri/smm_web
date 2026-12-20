@@ -29,11 +29,11 @@ export default defineConfig(({ mode, command }) => {
       }]
     };
   }
-  const env = loadEnv(mode, process.cwd(), 'VITE_');
-  const allowed = new Set(['VITE_API_BASE_URL', 'VITE_GOOGLE_CLIENT_ID', 'VITE_PHASE5_ENABLED']);
-  if (Object.keys(env).some(k => !allowed.has(k))) {
-    throw new Error('Unexpected VITE_ variable. Only the three public settings in .env.example are allowed.');
-  }
+  // Vercel may inject VITE_VERCEL_* metadata. Keep automatic exposure off
+  // and publish only the three validated settings named in define below.
+  const env = loadEnv(mode, process.cwd(), [
+    'VITE_API_BASE_URL', 'VITE_GOOGLE_CLIENT_ID', 'VITE_PHASE5_ENABLED',
+  ]);
   const base = (env.VITE_API_BASE_URL || '').replace(/\/$/, '');
   // Public OAuth web client from the working nahealth.in release. Never use a client secret here.
   const google = (env.VITE_GOOGLE_CLIENT_ID || '').trim() || '982265090501-sd19maash9otnsp3g8ha3pd1tra8e016.apps.googleusercontent.com';
