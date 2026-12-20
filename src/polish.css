@@ -1,0 +1,128 @@
+/* Keep authentication in document flow, including small screens and zoom. */
+body .auth45.login-shell{display:flex;align-items:safe center;justify-content:center;min-height:100vh;min-height:100dvh;height:auto;padding:36px 18px;overflow:visible;background:radial-gradient(ellipse at 15% 5%,#d9ecff 0,transparent 52%),linear-gradient(150deg,#f4f9ff,#fff 55%,#e3efff);color:var(--ink44)}
+body .auth45 .login-right{display:block;position:static;width:min(100%,452px);max-width:none;min-height:0;padding:0;overflow:visible;background:transparent!important}
+body .auth45 .login-form{width:100%;max-width:none;padding:34px 36px;border:1px solid var(--edge44);border-radius:24px;box-shadow:0 24px 80px #11488514,0 4px 14px #11488508;min-width:0;display:block}
+body .auth45 .login-form-top,.mark45,.access45,.ops-head,.ops-head button{display:flex;align-items:center;gap:9px}
+body .auth45 .login-form-top{justify-content:space-between;margin:0 0 30px}
+.mark45 span{background:linear-gradient(140deg,#2589ff,#0648c6);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:white;box-shadow:0 5px 14px #1761de24}
+.mark45 strong{font-size:22px;color:#0a2344;letter-spacing:-1px}.mark45 b{color:#1063d5}
+.access45{color:var(--blue44);font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:800;margin:0 0 9px;gap:6px}
+body .auth45 .login-form h2{font-size:clamp(26px,6vw,31px);line-height:1.18;letter-spacing:-1px;color:#09254c;margin:0 0 8px}
+body .auth45 .login-subtitle{color:#526987;font-size:15px;line-height:1.5;margin:0 0 24px}
+body .auth45 .login-form label{font-size:14px;line-height:1.5;margin:16px 0 6px;color:#203c61;display:block}
+body .auth45 .login-form :is(.form-input,.input-wrap){width:100%;height:48px;border:1px solid #c6d8ed;border-radius:11px;background:white;font:inherit;font-size:16px;margin:0;min-width:0;padding:0 13px;box-shadow:none;color:#142d52}
+body .auth45 .login-form .input-wrap{display:flex;align-items:center;gap:10px}
+body .auth45 .login-form .input-prefix{position:static;transform:none;display:inline-flex;align-items:center;width:auto;height:22px;flex:none;padding:0 10px 0 0;font-size:15px;color:#234676;border-right:1px solid #cfdef0;background:transparent;border-radius:0}
+body .auth45 .login-form .input-wrap input{font:inherit;font-size:16px;min-width:0;flex:1;width:0;height:40px;min-height:0;background:transparent;padding:0!important;border:none;outline:none!important}
+body .auth45 .input-wrap:focus-within{outline:3px solid #83beff;outline-offset:1px}
+body .auth45 input::placeholder{color:#73869e;letter-spacing:normal;font-size:14px}
+body .auth45 .login-submit{height:auto;min-height:48px;font-size:15px!important;font-weight:700;padding:12px!important;margin:20px 0 6px}
+body .auth45 :is(.cx-link,.text-button){color:var(--blue44);font-size:14px;font-weight:700;min-height:36px}
+body .auth45 :is(.cx-foot,.cx-row,.label-row){font-size:14px;color:#496481;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+body .auth45 .cx-foot{justify-content:center;margin-top:12px}
+body .auth45 :is(.login-security,.demo-login-note,.form-error,.field-hint){font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+body .auth45 .login-security{background:var(--tint44);border:1px solid var(--edge44);color:#274e7e;border-radius:12px}
+body .auth45 .login-security svg{flex:none;color:var(--blue44)}
+body .auth45 .login-right-foot{position:static;transform:none;max-width:360px;text-align:center;margin:18px auto 0;color:#536a84;font-size:13px;line-height:1.5;padding:0}
+body .auth45 .code-input{letter-spacing:2px}
+[data-appearance=blue] body .auth45.login-shell{background:radial-gradient(ellipse at 20% 10%,#276aca,transparent 64%),linear-gradient(130deg,#103b81,#061d49)}
+[data-appearance=blue] body .auth45 .login-right-foot{color:white}
+.ops45{display:grid;gap:14px;min-width:0}
+.ops-head{justify-content:space-between}
+.ops-head h2{margin:0;color:var(--ink44);font-size:23px;letter-spacing:-.6px}
+.ops-head button,.ops45>button{background:var(--paper44);border:1px solid var(--edge44);border-radius:11px;padding:11px 14px;font-size:14px;color:var(--blue44);cursor:pointer;font-weight:700}
+.numbers45{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body .numbers45 .la-metric{display:flex;flex-direction:column;gap:9px;align-items:stretch;justify-content:space-between;background:var(--paper44);color:var(--ink44);border:1px solid var(--edge44);box-shadow:var(--lift44);border-radius:17px;padding:19px;min-width:0}
+body .numbers45 .la-metric-head{display:flex;align-items:center;justify-content:space-between;gap:4px}
+body .numbers45 .la-metric-head span{color:#355577;font-size:14px;text-transform:none;letter-spacing:0;font-weight:700}
+body .numbers45 .la-metric-head i{background:var(--tint44);color:#105ccd;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:none}
+body .numbers45 .la-metric strong{font-size:clamp(26px,3.4vw,38px);font-weight:750;letter-spacing:-1px;line-height:1.12;color:#0a2753;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+body .numbers45 .la-metric small{color:var(--muted44);font-size:13px}
+body .numbers45 .la-metric:first-child{background:linear-gradient(135deg,#0849ac,#1573e4);border-color:#085fc7}
+body .numbers45 .la-metric:first-child :is(small,strong,span){color:white}
+body .numbers45 .la-metric:first-child i{color:white;background:#ffffff26}
+body .app-shell :is(.la-primary,.admin-orders-shortcut.is-current){background:var(--blue44)!important;color:white;border-color:transparent}
+body .app-shell :is(.la-refresh,.la-panel-title button,.la-quick-buttons button,.la-kicker){color:var(--blue44)}
+body .app-shell :is(.la-modal,.la-panel,.la-metric,.la-detail-block,.catalog-panel){border-color:var(--edge44)}
+body .app-shell .la-action-form{background:var(--tint44);border-radius:16px;padding:16px}
+body .app-shell .la-action-form :is(select,textarea){background:white;color:var(--ink44);max-width:100%;width:100%;padding:12px;border-radius:10px;border:1px solid #c6d8ed;font-size:15px}
+body .app-shell .la-action-form label{font-size:14px}
+body .app-shell .la-modal-actions button{min-height:44px;font-size:14px}
+body .confirm45{grid-column:1/-1;color:#123d79;font-size:15px;font-weight:700;padding:14px;background:white;border:1px solid #bfdaff;border-radius:12px}
+body .app-shell .la-modal-actions{position:static;background:transparent;flex-wrap:wrap}
+body .customer-shell .cx-order-modal-footer{position:static;box-shadow:none}
+body .customer-shell .status-pill{white-space:normal;overflow-wrap:anywhere;font-size:12px}
+body .app-shell .la-modal :is(.la-order-summary strong,.la-detail-block,.la-history){overflow-wrap:anywhere}
+body .app-shell :is(.la-panel-title p,.la-table td,.la-quick-buttons button,.la-order-summary strong,.la-modal small){font-size:13px}
+body .app-shell :is(.la-table th,.la-status){font-size:11px}
+body .app-shell .la-panel-title h3{font-size:18px;color:var(--ink44)}
+body .app-shell .orders44 td:first-child{overflow-wrap:anywhere;white-space:normal}
+body .login-shell.auth45 .login-form .checkbox-row input{flex:none}
+@media(max-width:1100px){.numbers45{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){
+ body .auth45.login-shell{padding:20px 12px}
+ body .auth45 .login-form{padding:24px 18px;border-radius:20px}
+ body .auth45 .login-form-top{margin-bottom:23px}
+ body .auth45 .login-right-foot{padding:0 10px}
+ .numbers45{gap:9px}
+ body .numbers45 .la-metric{padding:13px;gap:7px}
+ body .numbers45 .la-metric-head i{width:25px;height:25px}
+ body .numbers45 .la-metric-head i svg{width:15px}
+ body .numbers45 .la-metric-head span,body .numbers45 .la-metric small{font-size:12px}
+ body .app-shell .la-action-form{display:flex;flex-direction:column;gap:12px;align-items:stretch;padding:12px}
+ body .app-shell .la-modal-actions{padding:0;gap:8px}
+ body .app-shell .la-modal-actions button{width:100%;justify-content:center}
+ body .app-shell .la-modal .la-order-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ body .app-shell .la-modal .la-order-summary>div:last-child{grid-column:1/-1}
+ body .app-shell .la-modal .la-order-summary>div:first-child{grid-column:1/-1}
+ body .app-shell .la-quick-buttons{display:flex;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body .app-shell .la-action-form .la-modal-actions{scroll-margin:20px}
+body .app-shell .la-action-form .la-modal-actions .la-primary{order:-1}
+body .app-shell .la-quick-buttons button,body .app-shell .la-panel-title button,body .app-shell .la-refresh,body .app-shell .la-modal-head button{background:var(--tint44);color:var(--blue44);border-color:var(--edge44)}
+body .app-shell .la-detail-block,body .app-shell .la-order-summary>div{background:#fff;border-color:var(--edge44)}
+body .app-shell .la-panel-title button,body .app-shell .la-refresh{min-height:40px;font-size:13px}
+body .app-shell .page-heading p,body .app-shell .la-filters label{font-size:13px;color:var(--muted44)}
+body .app-shell .la-filters select{font-size:15px}
+@media(max-width:370px){body .numbers45 .la-metric-head i{display:none}}
+
+/* Keep all five core sections available at phone widths. */
+.cx-tabs .tab-short{display:none}
+@media (max-width:800px){
+ body .customer-shell .cx-tabs-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px 4px}
+ body .customer-shell .cx-tabs-five button{min-width:0;padding:7px 1px;min-height:48px;font-size:clamp(11px,2.8vw,13px);justify-content:center;line-height:1.25;color:#435879}
+ body .customer-shell .cx-tabs-five button.active{color:#094eae}
+ body .customer-shell .cx-tabs-five button span{white-space:normal;overflow-wrap:anywhere}
+}
+@media (max-width:399px){
+ .cx-tabs-five .tab-full{display:none}
+ .cx-tabs-five .tab-short{display:inline}
+}
+body .customer-profile-card :is(.customer-profile-grid>div,.customer-profile-head>div){min-width:0;overflow-wrap:anywhere}
+body .customer-profile-card .customer-profile-grid span,body .customer-profile-card .customer-profile-head p{color:#4b6280;font-size:13px;line-height:1.45}
+body .customer-profile-card .customer-profile-grid strong{color:#173455;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+body .customer-profile-card .customer-profile-note{color:#184986;font-size:13px;background:#ebf3ff}
+body .customer-profile-card .customer-profile-note svg{flex:none}
+body .customer-profile-card .btn{white-space:normal;min-height:44px}
+body .customer-shell .cx-notification,body .login-form .form-error{overflow-wrap:anywhere}
+@media (max-width:420px){
+ body .customer-profile-card .customer-profile-head{flex-wrap:wrap;gap:10px}
+ body .customer-profile-card .customer-profile-head>div:nth-child(2){flex-basis:70%}
+}
+
+/* Stack service actions before the last column leaves the viewport. */
+@media(max-width:1024px){
+ .catalog-table-wrap .service-list,.service-list tbody{display:block;width:100%;min-width:0}
+ .service-list thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .service-list tbody tr{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;border-bottom:1px solid var(--edge44)}
+ .service-list tbody td{padding:0;border:none;min-width:0;overflow-wrap:anywhere}
+ .service-list td:is(:first-child,:nth-child(2),:last-child){grid-column:1/-1}
+ .service-list td:first-child strong{font-size:16px}
+ .service-list td .catalog-ellipsis{white-space:normal;max-width:none}
+ .service-list td:nth-child(3)::before,.service-list td:nth-child(4)::before{display:block;margin-bottom:5px;color:#476481;font-weight:600;font-size:12px}
+ .service-list td:nth-child(3)::before{content:"Service status"}
+ .service-list td:nth-child(4)::before{content:"Policy review"}
+ .service-list .catalog-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:6px}
+ .service-list .catalog-actions button{min-height:42px;justify-content:center;font-size:13px}
+}

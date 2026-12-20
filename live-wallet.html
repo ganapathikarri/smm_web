@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Live wallet · nahealth.in</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff5fc;color:#102440;font:16px/1.55 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:18px}
+main{width:min(100%,480px);padding:clamp(22px,6vw,38px);border:1px solid #dfe8f5;background:#fff;border-radius:22px;box-shadow:0 14px 45px #183d7410}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-weight:750}header span{color:#2463c7}
+small{font-size:.76rem;letter-spacing:.04em}
+h1{font-size:1.75rem;line-height:1.22;margin:26px 0 12px;letter-spacing:-.04em}
+p{color:#4c607c;margin:0 0 15px}
+.card{margin:22px 0;padding:24px;background:linear-gradient(118deg,#0f387c,#195dc9);border-radius:16px;color:#fff}
+strong{display:block;overflow-wrap:anywhere;font-size:clamp(1.6rem,8vw,2.4rem);letter-spacing:-.035em;line-height:1.2;margin:8px 0 20px;font-variant-numeric:tabular-nums}
+.row{padding-top:14px;border-top:1px solid #ffffff47;font-size:.9rem}
+a,button{font:inherit;font-size:14px;font-weight:650;padding:12px 17px;text-decoration:none;cursor:pointer;border-radius:10px;background:#185cc6;color:white;border:0}
+button{color:#274877;background:#eaf1fc}
+#status{font-size:.9rem}
+#code{font-size:2.2rem;letter-spacing:.13em;margin:8px 0 18px;font-weight:700}
+[hidden]{display:none!important}
+@media(prefers-color-scheme:dark){body{background:#0c1626;color:#edf4ff}main{background:#162338;border-color:#2d4363}header span{color:#93c5fd}p{color:#c6d6ed}}
+</style>
+</head>
+<body>
+<main>
+<header><span>nahealth.in</span><small>READ ONLY</small></header>
+<h1>Live wallet</h1>
+<p id="status" role="status">Sign in on nahealth.in. On the wallet page, choose “Connect local view”. A new tab will show your pairing code.</p>
+<div id="code" hidden></div>
+<section id="card" class="card" hidden>
+<small>AVAILABLE BALANCE</small>
+<strong id="available"></strong>
+<div class="row">Reserved for orders <b id="reserved"></b></div>
+</section>
+<p id="note">Keep the signed-in wallet open. You never need to enter a password, OTP or API key on this page.</p>
+<footer>
+<a id="start" href="https://nahealth.in/wallet?localView=1" target="_blank" rel="noopener noreferrer">Open nahealth.in wallet ↗</a>
+<button id="stop" hidden>Disconnect</button>
+</footer>
+</main>
+<script type="module">
+const el=id=>document.getElementById(id);
+const money=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'});
+let port, timer, last=0, done=false;
+const linked=location.hash==='#connect';
+function clear(message){
+  el('card').hidden=true; el('available').textContent=''; el('reserved').textContent='';
+  el('code').hidden=true; el('code').textContent=''; el('status').textContent=message;
+}
+function stop(){
+  done=true;clearTimeout(timer);port?.postMessage({type:'end'});port?.close();port=null;
+  clear('Disconnected. Open the live wallet again to reconnect.');
+  el('start').hidden=false;el('stop').hidden=true;
+}
+function checkFreshness(){
+  if(last && Date.now()-last>=30000)clear('Balance unavailable. Check the signed-in wallet tab.');
+}
+if(location.origin!=='http://127.0.0.1:5173'||window.top!==window.self){
+  el('start').hidden=true; clear('Open the local wallet at http://127.0.0.1:5173/live-wallet.html');
+} else if(linked){
+  clear('Connecting to the signed-in wallet…');el('start').hidden=true;
+  timer=setTimeout(stop,18000);
+  window.addEventListener('message',event=>{
+    if(done||port||!['https://nahealth.in','https://www.nahealth.in'].includes(event.origin)||event.data?.type!=='nahealth:connect'||event.ports.length!==1)return;
+    const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0');
+    port=event.ports[0];clearTimeout(timer);timer=setTimeout(stop,90000);
+    el('status').textContent='Enter this pairing code in the nahealth.in wallet tab within 90 seconds.';
+    el('code').textContent=code;el('code').hidden=false;el('stop').hidden=false;
+    port.onmessage=({data})=>{
+      if(done)return;
+      if(data?.type==='end')return stop();
+      const valid=v=>(typeof v==='number'||typeof v==='string')&&/^\d+(\.\d{1,2})?$/.test(String(v))&&Number.isFinite(Number(v));
+      if(data?.type!=='balance'||!valid(data.available)||!valid(data.reserved)){
+        clear('Balance unavailable. Check the signed-in wallet tab.');return;
+      }
+      last=Date.now();clearTimeout(timer);timer=setTimeout(checkFreshness,30100);
+      clear('Updated at '+new Date().toLocaleTimeString('en-IN')+' · Updates every 10 seconds');
+      el('available').textContent=money.format(Number(data.available));
+      el('reserved').textContent=money.format(Number(data.reserved));
+      el('card').hidden=false;
+      el('note').textContent='Complete payments and orders in the nahealth.in tab. This view disconnects after 10 minutes.';
+    };
+    port.postMessage({type:'ready',code});
+  });
+  document.addEventListener('visibilitychange',checkFreshness);
+  window.addEventListener('pagehide',stop);el('stop').onclick=stop;
+}
+</script>
+</body></html>

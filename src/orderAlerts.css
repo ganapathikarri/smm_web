@@ -1,0 +1,23 @@
+body :is(.topbar-right,.customer-topbar-actions) .nh-bell{position:relative;display:inline-grid!important;place-items:center;flex:none;width:40px;height:40px;min-width:38px;padding:0!important;cursor:pointer;background:#f4f8ff;color:#115ac4;border:1px solid #cfdef3;border-radius:12px}
+.nh-bell b{position:absolute;top:-5px;right:-4px;min-width:19px;padding:1px 4px;background:#bd2641;color:white;border:2px solid white;border-radius:15px;font-size:11px;line-height:15px}
+.nh-live{position:fixed;z-index:100100;bottom:max(18px,env(safe-area-inset-bottom));right:14px;width:min(390px,calc(100vw - 28px));pointer-events:none}
+.nh-pop,.nh-inbox{color:#0d2c52;background:white;border:1px solid #d7e5f7;box-shadow:0 18px 55px #06265233;border-radius:18px;font-size:14px;line-height:1.45}
+.nh-pop{pointer-events:auto;display:flex;gap:12px;padding:15px;align-items:flex-start}
+.nh-pop>svg{flex:none;margin-top:6px}
+.nh-pop button,.nh-inbox button{background:none;border:0;color:#115ac4;cursor:pointer;min-height:40px;font:inherit;text-align:left;padding:5px}
+.nh-pop button:first-of-type,.nh-entry{display:grid;gap:5px;min-width:0;flex:1;overflow-wrap:anywhere}
+.nh-pop strong,.nh-entry strong{font-size:15px;color:#0c315a}
+.nh-pop span,.nh-entry span,.nh-entry small,.nh-tools span{color:#4a627c;font-size:13px}
+.nh-inbox{position:fixed;margin:auto;padding:0;width:min(440px,94vw);max-height:80dvh;overflow:auto;overscroll-behavior:contain}
+.nh-inbox::backdrop{background:#05245669}
+.nh-inbox header,.nh-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 16px}
+.nh-inbox header{font-size:18px;position:sticky;top:0;background:white}
+.nh-inbox p{padding:15px}
+.nh-inbox .nh-entry{padding:15px 18px;width:100%;border-top:1px solid #e1eaf5}
+.nh-inbox .nh-entry[data-new=true]{background:#edf5ff;border-left:4px solid #1867da}
+.nh-inbox .nh-entry:hover{background:#e6f0ff}
+@media(max-width:440px){
+ body .customer-shell .customer-topbar-actions .cx-top-add-button{font-size:0!important;min-width:36px;justify-content:center}
+ body .customer-shell .customer-topbar-actions .cx-top-add-button svg{display:block!important}
+ body .app-shell .topbar .topbar-right .admin-orders-shortcut{display:none!important}
+}

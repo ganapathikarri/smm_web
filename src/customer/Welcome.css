@@ -1,0 +1,89 @@
+.welcome46{--ocean:#0a43c0;--surf:#1778ee;--ink:#102953;min-height:100dvh;background:#f4f8ff;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+[data-appearance=blue] .welcome46{--ocean:#061d56;--surf:#094cbd;background:#dfeeff}
+.welcome46 *{box-sizing:border-box}
+.welcome46 button{cursor:pointer;font-family:inherit}
+.welcome46 .sky46{isolation:isolate;position:relative;padding:0 24px 40px;color:white;background:radial-gradient(ellipse at 50% 0%,#0ea9ff52,transparent 67%),linear-gradient(120deg,var(--ocean),var(--surf) 57%,var(--ocean))}
+.sky46:before{position:absolute;inset:0;content:"";z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse 43% 74% at -9% 91%,transparent 0 39px,#b4e6ff2b 40px,transparent 41px 62px),repeating-radial-gradient(ellipse 40% 71% at 110% 69%,transparent 0 44px,#b4e6ff36 45px,transparent 46px 68px);mask-image:linear-gradient(90deg,black,transparent 38%,transparent 62%,black)}
+.sky46 header,.sky46 nav,.logo46,.pair46 .passhead46,.pass46,.how46 article,.how46 footer{display:flex;align-items:center}
+.welcome46 .sky46 header{justify-content:space-between;max-width:1140px;margin:auto;min-height:80px;border-bottom:1px solid #ffffff40;gap:12px}
+.welcome46 .sky46 header button:not(.theme44),.sky46 header a{background:none;border:none;color:white;text-decoration:none;padding:0}
+.welcome46 .sky46 header .logo46{font-weight:800;letter-spacing:-1px;font-size:26px}
+.logo46 b{color:#acecff}.logo46 span,.how46 article span{display:grid;place-items:center;width:41px;height:41px;border-radius:13px;background:white;color:var(--ocean);margin-right:10px}
+.sky46 nav{gap:8px}
+.welcome46 .sky46 nav button:not(.theme44),.sky46 nav a{display:inline-flex;align-items:center;padding:0 16px!important;min-height:42px;font-size:14px;font-weight:700;border-radius:12px}
+.welcome46 .sky46 nav button[aria-current],.welcome46 .sky46 nav button:hover,.sky46 nav a:hover{background:#ffffff25!important}
+.welcome46 .sky46 nav .theme44{min-height:40px;min-width:40px;background:#ffffff13!important;border-color:#ffffff52!important;color:white!important;padding:8px}
+.sky46 .theme44 span{display:none}
+.hero46{max-width:960px;position:relative;margin:42px auto 28px;text-align:center;padding:0 72px}
+.hero46 h1{font:800 clamp(36px,4.4vw,64px)/1.12 "Manrope","DM Sans",sans-serif;letter-spacing:-.05em;color:white;margin:0}
+.hero46 em{color:#a4f1ff;white-space:nowrap}
+.hero46 p{font-size:17px;line-height:1.55;color:#eef9ff;margin:14px auto 0}
+.heart46,.send46{position:absolute;width:65px;height:65px;border-radius:21px;display:grid;place-items:center;box-shadow:inset 1px 2px 2px #ffffff61,0 12px 25px #021e7333}
+.hero46 svg{width:34px;height:34px}
+.heart46{left:-12px;top:16px;background:linear-gradient(145deg,#ff9eba,#fe486f);transform:rotate(-14deg)}
+.send46{right:-12px;top:0;background:linear-gradient(145deg,#74eeff,#1981fa);transform:rotate(13deg)}
+.welcome46 .card46{margin:auto;max-width:790px;min-width:0;color:var(--ink)}
+.welcome46 .narrow46{max-width:488px}
+body .welcome46 .card46 .login-form{width:100%;max-width:none;background:#fff!important;border:1px solid #dfefff;box-shadow:0 18px 48px #07237933;border-radius:26px;padding:30px 40px 22px}
+body .welcome46 .wide46 .login-form h2{font-size:23px;text-align:center;letter-spacing:-.7px;margin:0 0 18px}
+.provider46{text-align:center;font-size:14px;color:#425b7a;line-height:1.5}
+.provider46 button{color:#084fc5;background:none;border:0;text-decoration:underline;font-weight:700;font-size:14px}
+.provider46 .google46{margin:auto;width:100%;max-width:380px;display:grid;justify-items:center;grid-template-columns:minmax(0,1fr)}
+.google46 iframe{max-width:100%}
+.divide46{display:flex;align-items:center;gap:14px;color:#536883;font-size:13px;margin:20px 0 14px;white-space:nowrap}
+.divide46:before,.divide46:after{height:1px;background:#dbe5f2;content:"";flex:1}
+.pair46{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body .welcome46 .card46 .login-form .pair46 label{margin:0 0 7px;font-size:14px;line-height:24px}
+.pair46 .passhead46{justify-content:space-between;gap:6px;flex-wrap:wrap}
+body .welcome46 .card46 .passhead46 .cx-link{min-height:24px;padding:0;font-size:13px;margin:0 0 7px}
+body .welcome46 .card46 .pair46 .input-wrap,.welcome46 .pass46{height:50px;background:#f6f9fe;border:1px solid #d4dfef;border-radius:12px;padding:0 13px}
+body .welcome46 .card46 .login-form .pass46 input{width:0;min-width:0;flex:1;border:0;padding:0;background:transparent;font:inherit;font-size:16px;outline:0!important;box-shadow:none}
+.pass46 button{display:grid;place-items:center;width:40px;height:44px;color:#536984;background:none;border:none;margin-right:-8px}
+.pass46:focus-within{outline:3px solid #83beff;outline-offset:1px}
+body .welcome46 .card46 .login-form .login-submit{width:100%;display:flex;justify-content:center;gap:10px;align-items:center;background:linear-gradient(105deg,#0a56d0,#1676ea)!important;box-shadow:0 6px 15px #0a51cc24;margin-top:20px}
+body .welcome46 .card46 .cx-foot{margin-top:5px}
+.welcome46 .how46{max-width:1100px;margin:0 auto;padding:36px 24px 28px}
+.how46 h2{text-align:center;letter-spacing:-.8px;margin:0 0 22px;font-size:26px;color:var(--ink)}
+.how46>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.how46 article{padding:20px;align-items:flex-start;border:1px solid #dce7f8;box-shadow:0 6px 20px #163b6c06;border-radius:18px;background:white}
+.how46 article span{flex:none;background:#e8f2ff;margin-right:13px}
+.how46 article svg{width:21px}
+.how46 h3{font-size:16px;letter-spacing:-.35px;color:var(--ink);margin:0 0 6px}
+.how46 article p,.how46 footer{font-size:14px;color:#516986;line-height:1.5;margin:0}
+.how46 footer{justify-content:center;gap:7px;margin-top:25px;font-size:13px}
+.how46 footer svg{flex:none}
+@media(max-width:900px){
+ .hero46{padding:0 48px}.hero46 p{max-width:520px}
+ .heart46,.send46{width:48px;height:48px;border-radius:16px}
+ .hero46 svg{width:26px;height:26px}
+ .how46>div{grid-template-columns:1fr;gap:10px}.how46 article{padding:16px}
+}
+@media(max-width:680px){
+ .welcome46 .sky46{padding:0 14px 26px}
+ .welcome46 .sky46 header{min-height:64px;gap:4px}
+ .welcome46 .sky46 header .logo46{font-size:20px}
+ .logo46 span{width:31px;height:31px;border-radius:10px;margin-right:6px}
+ .logo46 svg{width:18px}
+ .sky46 nav{gap:2px}
+ .welcome46 .sky46 nav button:not(.theme44){font-size:13px;padding:0 9px!important}
+ .welcome46 .sky46 nav a,.welcome46 .sky46 nav button[aria-current]{display:none}
+ .hero46{padding:0;margin:25px auto 22px}
+ .hero46 h1{font-size:clamp(29px,8.9vw,40px);line-height:1.1}
+ .hero46 em{display:block}
+ .hero46 p{max-width:340px;font-size:14px;line-height:1.45;margin-top:11px}
+ .heart46,.send46{width:33px;height:33px;border-radius:11px;top:39px}
+ .heart46{left:4%}.send46{right:4%}.hero46 svg{width:19px;height:19px}
+ body .welcome46 .card46 .login-form{padding:22px 18px 13px;border-radius:20px}
+ body .welcome46 .wide46 .login-form h2{font-size:21px;margin-bottom:16px}
+ .pair46{grid-template-columns:minmax(0,1fr);gap:13px}
+ .divide46{margin:15px 0 10px}
+ body .welcome46 .card46 .login-form .pair46 label{margin-bottom:4px}
+ body .welcome46 .card46 .passhead46 .cx-link{margin-bottom:4px}
+ .welcome46 .how46{padding:25px 14px}.how46 h2{font-size:22px;margin-bottom:16px}
+}
+@media(max-width:355px){.heart46,.send46{display:none}.welcome46 .sky46 nav .theme44{min-width:36px}.welcome46 .sky46 header .logo46{font-size:18px}}
+.login-form .session-message,.welcome46 .provider46 [role=alert]{background:#edf5ff;border:1px solid #cbdffb;border-radius:12px;color:#163f79;padding:12px 14px;line-height:1.45;font-size:14px;margin-bottom:14px;overflow-wrap:anywhere}
+.welcome46 .provider46 [role=alert] button{padding:6px 10px}
+.welcome46 :is(.form-error,.provider46,.login-form,.pair46>div){min-width:0;overflow-wrap:anywhere}
+.welcome46 .form-error svg{flex:none}
+.welcome46 .provider46 .google46:not(:empty){min-height:40px}
